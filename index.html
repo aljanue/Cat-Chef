@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAT CHEF</title>
+    <link rel="icon" href="./src/img/logo.ico">
+    <link rel="stylesheet" href="./css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="./js/main.js"></script>
+    <script>chargeLanguage();</script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+</head>
+<body onload="Cargar('./html/welcome.html', 'body')">  
+    <main>
+        <div id="semicursor"></div>
+
+        <div class="patch-container">
+            <img class="patch" src="./src/img/ingredients/tomato.png" alt="tomato">
+            <img class="patch" src="./src/img/ingredients/lettuce.png" alt="lettuce">
+            <img class="patch" src="./src/img/ingredients/burger.png" alt="burger">
+            <img class="patch" src="./src/img/ingredients/cheese.png" alt="cheese">
+            <img class="patch" src="./src/img/ingredients/bacon.png" alt="bacon">
+            <img class="patch" src="./src/img/ingredients/ketchup.png" alt="ketchup">
+            <img class="patch" src="./src/img/ingredients/mustard.png" alt="mustard">
+            <img class="patch" src="./src/img/ingredients/tomato.png" alt="tomato">
+            <img class="patch" src="./src/img/ingredients/meat.png" alt="lettuce">
+            <img class="patch" src="./src/img/ingredients/burger.png" alt="burger">
+            <img class="patch" src="./src/img/ingredients/cheese.png" alt="cheese">
+            <img class="patch" src="./src/img/ingredients/bread.png" alt="bacon">
+        </div>
+
+        <div class="welcome-container" id="body"></div>
+
+        <img class="floating-logo" src="./src/img/logo.png" alt="logo" onclick="ShowMenu('rules')">
+        <div class="rules" id="rules">
+            <h1>ABOUT THE GAME</h1>
+            <p>In a universe where food has a life of its own, you are the owner of a restaurant in a
+                impatient city. Create dishes by putting together the ingredients to
+                satisfy your customers, but don't take too long or they will leave without paying.</p>
+            <div class="rules-stats">
+                <p><span class="fw-bold">FAILURES UNTIL YOU LOSE:</span>&nbsp;5</p>
+                <p><span class="fw-bold">POINTS PER PLATE:</span>&nbsp;25</p>
+                <p><span class="fw-bold">TIME PER PLATE:</span>&nbsp;10s</p>
+            </div>
+            <button class="btn btn-outline-dark px-4 fw-bold border-2" onclick="HideMenu('rules')">CLOSE</button>
+            <div id="map"></div>
+            <script>
+                var map = L.map('map').setView([39.5076, -0.41], 13);
+                    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19,
+                    attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                }).addTo(map);
+            </script>
+            <div class="map" onclick="setMap()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 0c-3.148 0-6 2.553-6 5.702 0 4.682 4.783 5.177 6 12.298 1.217-7.121 6-7.616 6-12.298 0-3.149-2.851-5.702-6-5.702zm0 8c-1.105 0-2-.895-2-2s.895-2 2-2 2 .895 2 2-.895 2-2 2zm12 16l-6.707-2.427-5.293 2.427-5.581-2.427-6.419 2.427 4-9 3.96-1.584c.38.516.741 1.08 1.061 1.729l-3.523 1.41-1.725 3.88 2.672-1.01 1.506-2.687-.635 3.044 4.189 1.789.495-2.021.465 2.024 4.15-1.89-.618-3.033 1.572 2.896 2.732.989-1.739-3.978-3.581-1.415c.319-.65.681-1.215 1.062-1.731l4.021 1.588 3.936 9z"/></svg></div>
+            
+        </div>
+
+        <button class="options" onclick="ShowMenu('options')">OPTIONS</button>
+        <div class="rules" id="options">
+            <h1>OPTIONS</h1>
+            <div class="options-stats">
+                <div class="d-flex">
+                    <label class="label-options" for="volumen">Sound</label>
+                    <input class="slider" type="range" min="0" max="1" step="0.01" id="volumen" onchange="changeVolumeSong(this.value)"/>
+                </div>
+            </div>
+            <button class="btn btn-outline-dark px-4 fw-bold border-2" onclick="HideMenu('options')">CLOSE</button>
+        </div>
+        <div class="multimedia">
+            <div class="play-button" onclick="ShowMenu('music')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2 15h-3v-6h3v6zm6 3l-5-3v-6l5-3v12z"/></svg>
+            </div>
+            <div class="play-button" onclick="ShowMenu('video')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-3 17v-10l9 5.146-9 4.854z"/></svg>
+            </div>
+            <a class="play-button" href="./html/stats.html" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M23.949 13c-.509 6.158-5.66 11-11.949 11-6.627 0-12-5.373-12-12 0-6.29 4.842-11.44 11-11.95v12.95h12.949zm-10.949-2h10.949c-.481-5.828-5.122-10.467-10.949-10.95v10.95z"/></svg>
+            </a>
+        </div>
+
+        <div class="multimedia-window" id="music">
+            <div class="multimedia-window-inner h-100 d-flex flex-column  justify-content-between">
+                <h1 class="text-center">MUSIC</h1>
+                <div class="w-100 d-flex my-3 align-items-center">
+                    <div class="w-50 h-100 d-flex flex-column align-items-center justify-content-center">
+                        <h2 class="text-center mb-5">SELECCIONA UNA CANCIÓN</h2>
+                        <div class="d-flex flex-wrap gap-3">
+                            <button id="0"class="btn btn-outline-dark fw-bold border-2" onclick="selectSong(0)">SONG 1</button>
+                            <button id="1"class="btn btn-outline-dark fw-bold border-2" onclick="selectSong(1)">SONG 2</button>
+                            <button id="2"class="btn btn-outline-dark  fw-bold border-2" onclick="selectSong(2)">SONG 3</button>
+                            <button id="3"class="btn btn-outline-dark  fw-bold border-2" onclick="selectSong(3)">SONG 4</button>
+                            <button id="4"class="btn btn-outline-dark  fw-bold border-2" onclick="selectSong(4)">SONG 5</button>
+                            <button id="5"class="btn btn-outline-dark  fw-bold border-2" onclick="selectSong(5)">SONG 6</button>
+                            <button id="6"class="btn btn-outline-dark  fw-bold border-2" onclick="selectSong(6)">SONG 7</button>
+                            <button id="7"class="btn btn-outline-dark  fw-bold border-2" onclick="selectSong(7)">SONG 8</button>
+                            <button id="8"class="btn btn-outline-dark  fw-bold border-2" onclick="selectSong(8)">SONG 9</button>
+                            <button id="-1"class="btn btn-outline-dark  fw-bold border-2" onclick="selectSong(-1)">NONE</button>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-column align-items-center justify-content-center w-50 h-100">
+                        <audio class= "w-100"id="myAudio" controls loop></audio>
+                        <div class="w-100 pt-3 d-flex flex-column align-items-end gap-2">
+                            <p>Duration: <span id="duration"></span></p>
+                            <p>Time left: <span id="time_left"></span></p>
+                            <p>Audio name: <span id="name"></span></p>
+                            <p>State: <span id="state">Paused</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex w-100 justify-content-end">
+                    <button class="btn btn-outline-dark px-4 fw-bold border-2" onclick="HideMenu('music')">CLOSE</button>
+                </div>
+            </div>
+        </div>
+        <div class="multimedia-window" id="video">
+            <div class="multimedia-window-inner h-100 d-flex flex-column  justify-content-between">
+            <h1>VIDEO</h1>
+            <div class="video-container"><video id="myVideo" width="320" height="240"></video></div>
+            <div class="multimedia-buttons">
+                <div class="button" onclick="playVideo()"><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd"><path d="M23 12l-22 12v-24l22 12zm-21 10.315l18.912-10.315-18.912-10.315v20.63z"/></svg></div>
+                <div class="button" onclick="pauseVideo()"><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd"><path d="M10 24h-6v-24h6v24zm10 0h-6v-24h6v24zm-11-23h-4v22h4v-22zm10 0h-4v22h4v-22z"/></svg></div>
+                <div class="button stop" onclick="stopVideo()"></div>
+                <div class="button" onclick="nextVideo()"><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd"><path d="M2 24l18-12-18-12v24zm19-24v24h1v-24h-1zm-2.803 12l-15.197 10.132v-20.263l15.197 10.131z"/></svg></div>
+                <div class="d-flex gap-1 volume-controller">
+                    <div class="button"onclick="muteVideo()"><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd"><path d="M15 23l-9.309-6h-5.691v-10h5.691l9.309-6v22zm-9-15.009v8.018l8 5.157v-18.332l-8 5.157zm14.228-4.219c2.327 1.989 3.772 4.942 3.772 8.229 0 3.288-1.445 6.241-3.77 8.229l-.708-.708c2.136-1.791 3.478-4.501 3.478-7.522s-1.342-5.731-3.478-7.522l.706-.706zm-2.929 2.929c1.521 1.257 2.476 3.167 2.476 5.299 0 2.132-.955 4.042-2.476 5.299l-.706-.706c1.331-1.063 2.182-2.729 2.182-4.591 0-1.863-.851-3.529-2.184-4.593l.708-.708zm-12.299 1.299h-4v8h4v-8z"/></svg></div>
+                    <input class="slider"type="range" id="volume" min="0" max="1" step="0.01" value="1" onchange="changeVolume(this.value)">
+                </div>
+                <div class="button"onclick="fullScreen()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M24 9h-2v-5h-7v-2h9v7zm-9 13v-2h7v-5h2v7h-9zm-15-7h2v5h7v2h-9v-7zm9-13v2h-7v5h-2v-7h9z"/></svg></div>
+            </div>
+            <button class="btn btn-outline-dark px-4 fw-bold border-2" onclick="HideMenu('video'); pauseVideo()">CLOSE</button>
+        </div>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>
